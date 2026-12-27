@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Formulir pendaftaran mandiri pasien Klinik Sejahtera."
+    />
+    <title>Pendaftaran Mandiri Pasien | Klinik Sejahtera</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Klinik Sejahtera, beranda">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="15" fill="#fdebf1" />
+          <path
+            d="M24 39 9.5 25.2A9.2 9.2 0 0 1 22.5 12.1L24 13.6l1.5-1.5a9.2 9.2 0 0 1 13 13.1L24 39Z"
+            fill="#df7c9f"
+          />
+          <path
+            d="M21 19h6v4h4v6h-4v4h-6v-4h-4v-6h4z"
+            fill="#fff"
+          />
+        </svg>
+        <span>Klinik <strong>Sejahtera</strong></span>
+      </a>
+      <span class="header-note">Pelayanan kesehatan untuk keluarga</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="form-card" aria-labelledby="page-title">
+        <div class="intro">
+          <span class="eyebrow">PENDAFTARAN PASIEN BARU</span>
+          <h1 id="page-title">PENDAFTARAN MANDIRI PASIEN</h1>
+          <p>Lengkapi data berikut untuk memulai pendaftaran kunjungan Anda.</p>
+        </div>
+
+        <section class="patient-stats" aria-label="Jumlah pasien demo">
+          <article class="stat-card">
+            <div class="stat-copy">
+              <span class="stat-label">Pasien baru</span>
+              <strong class="stat-number">50</strong>
+            </div>
+            <span class="stat-badge">Demo</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-copy">
+              <span class="stat-label">Pasien lama</span>
+              <strong class="stat-number">100</strong>
+            </div>
+            <span class="stat-badge">Demo</span>
+          </article>
+        </section>
+
+        <form id="registration-form">
+          <fieldset>
+            <legend><span class="step-number">01</span> Data pasien</legend>
+            <div class="field-grid">
+              <div class="field field-full">
+                <label for="patient-name">Nama lengkap pasien <span class="required">*</span></label>
+                <input
+                  id="patient-name"
+                  name="patientName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="INDRI ZULHAIJAH FEBRIANI"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="patient-nik">NIK <span class="field-optional">(opsional)</span></label>
+                <input
+                  id="patient-nik"
+                  name="patientNik"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  maxlength="16"
+                  pattern="[0-9]{16}"
+                  title="NIK harus terdiri dari 16 digit."
+                  placeholder="16 digit NIK"
+                />
+              </div>
+
+              <div class="field">
+                <label for="patient-phone">No. HP <span class="field-optional">(opsional)</span></label>
+                <input
+                  id="patient-phone"
+                  name="patientPhone"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  placeholder="Contoh: 081234567890"
+                />
+              </div>
+
+              <div class="field">
+                <label for="birth-date">Tanggal lahir <span class="required">*</span></label>
+                <input id="birth-date" name="birthDate" type="date" required />
+              </div>
+
+              <div class="field">
+                <label for="patient-age">Usia</label>
+                <div class="input-suffix">
+                  <input
+                    id="patient-age"
+                    name="patientAge"
+                    type="text"
+                    placeholder="Otomatis"
+                    readonly
+                    aria-live="polite"
+                  />
+                  <span id="age-unit">tahun</span>
+                </div>
+                <span class="field-hint">Dihitung otomatis dari tanggal lahir.</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step-number">02</span> Alamat lengkap</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="village">Desa / Kelurahan <span class="required">*</span></label>
+                <input id="village" name="village" type="text" autocomplete="address-level4" required />
+              </div>
+              <div class="field">
+                <label for="rt-rw">RT / RW <span class="required">*</span></label>
+                <input id="rt-rw" name="rtRw" type="text" placeholder="Contoh: 002 / 005" required />
+              </div>
+              <div class="field">
+                <label for="district">Kecamatan <span class="required">*</span></label>
+                <input id="district" name="district" type="text" autocomplete="address-level3" required />
+              </div>
+              <div class="field">
+                <label for="city">Kabupaten / Kota <span class="required">*</span></label>
+                <input id="city" name="city" type="text" autocomplete="address-level2" required />
+              </div>
+              <div class="field field-full">
+                <label for="domicile-address">Alamat domisili</label>
+                <textarea
+                  id="domicile-address"
+                  name="domicileAddress"
+                  rows="3"
+                  placeholder="Alamat domisili akan terisi otomatis dari alamat di atas."
+                ></textarea>
+                <div class="address-controls">
+                  <span class="field-hint">
+                    Terisi otomatis dan tetap dapat Anda edit secara manual.
+                  </span>
+                  <button id="sync-address" class="address-sync" type="button">
+                    Salin ulang alamat di atas
+                  </button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step-number">03</span> Rencana kunjungan</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="financing">Sistem pembiayaan <span class="required">*</span></label>
+                <select id="financing" name="financing" required>
+                  <option value="" disabled selected>Pilih pembiayaan</option>
+                  <option value="BPJS Kesehatan">BPJS Kesehatan</option>
+                  <option value="UMUM">UMUM</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="clinic">Poli tujuan <span class="required">*</span></label>
+                <select id="clinic" name="clinic" required>
+                  <option value="" disabled selected>Pilih poli tujuan</option>
+                  <option value="KIA">KIA</option>
+                  <option value="UMUM">UMUM</option>
+                  <option value="GIGI&MULUT">GIGI &amp; MULUT</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-footer">
+            <p class="privacy-note">
+              <span aria-hidden="true">●</span>
+              Pastikan data yang Anda masukkan sudah benar.
+            </p>
+            <button type="submit">
+              Periksa data pendaftaran
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="clinic-contact" aria-labelledby="clinic-contact-title">
+          <div class="contact-heading">
+            <h2 id="clinic-contact-title">Kontak Klinik</h2>
+            <span class="contact-demo">DEMO</span>
+          </div>
+          <div class="contact-list">
+            <p><strong>WA:</strong> 080000000000</p>
+            <p><strong>Instagram:</strong> @sejahtera_klinik</p>
+            <p><strong>Email:</strong> sejahtera@gmail.com</p>
+          </div>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>© Klinik Sejahtera</span>
+        <span>Data Anda digunakan untuk keperluan pendaftaran pasien.</span>
+      </footer>
+    </main>
+  </body>
+</html>
